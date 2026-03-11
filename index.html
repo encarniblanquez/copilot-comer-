@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Copilot de decisions per al meu comerç · v2</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandLight: "#fefefe",
+            brandDark: "#161616",
+            brandText: "#605f5e",
+            brandAccent: "#9cc355",
+            brandSoft: "#b7aeac",
+          },
+          boxShadow: {
+            brand: "0 10px 30px rgba(22,22,22,0.08)",
+            soft: "0 6px 18px rgba(22,22,22,0.06)",
+          },
+          borderRadius: {
+            brand: "0.35rem",
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        linear-gradient(to bottom, rgba(183,174,172,0.16), rgba(254,254,254,1) 260px);
+      background-color: #fefefe;
+      color: #161616;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .fade-in { animation: fadeInUp 0.45s ease forwards; }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .brand-focus:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(156,195,85,0.22);
+      border-color: #9cc355 !important;
+    }
+    .brand-grid-bg {
+      background-image:
+        linear-gradient(rgba(183,174,172,0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(183,174,172,0.08) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    .author-badge {
+      display: inline-block;
+      background-color: #161616;
+      color: #fefefe;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.55rem 0.8rem;
+      border-radius: 0.35rem;
+    }
+    .section-label {
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #605f5e;
+      font-weight: 700;
+    }
+    .helper-text {
+      font-size: 0.92rem;
+      color: #605f5e;
+      line-height: 1.55;
+      font-style: italic;
+    }
+    .main-result {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: #161616;
+      font-weight: 500;
+    }
+    .small-result {
+      font-size: 0.93rem;
+      line-height: 1.65;
+      color: #605f5e;
+    }
+    .mono-chip {
+      font-size: 0.78rem;
+      padding: 0.2rem 0.5rem;
+      border: 1px solid #b7aeac;
+      background: rgba(183,174,172,0.16);
+      color: #161616;
+      border-radius: 999px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+
+    <header class="mb-6 lg:mb-8">
+      <div class="overflow-hidden border border-brandSoft bg-brandSoft shadow-brand rounded-brand">
+        <div class="h-2 bg-brandAccent"></div>
+        <div class="p-5 sm:p-6 lg:p-7">
+          <div class="mb-4 flex flex-wrap items-center gap-2">
+            <span class="author-badge">Creat per Matadepera Comerç</span>
+            <span class="mono-chip">Versió 2</span>
+          </div>
+
+          <p class="text-xs sm:text-sm uppercase tracking-[0.18em] text-brandText mb-3">
+            Eina pensada per al dia a dia del comerç local
+          </p>
+
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-semibold text-brandDark mb-3">
+            Copilot de decisions per al meu comerç
+          </h1>
+
+          <p class="text-brandText max-w-4xl leading-7">
+            Una eina per ajudar-te a trobar idees útils i pràctiques per al teu negoci:
+            missatges, textos per a xarxes, accions perquè la clientela torni, propostes per moure vendes
+            i maneres d’aprofitar un moment concret de l’any.
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <main class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+      <section class="border border-brandSoft bg-brandLight shadow-brand rounded-brand overflow-hidden">
+        <div class="h-1.5 bg-brandAccent"></div>
+        <div class="p-5 sm:p-6">
+          <div class="mb-5">
+            <h2 class="text-xl font-semibold text-brandDark mb-2">Dades del teu negoci</h2>
+            <p class="text-brandText text-sm leading-6">
+              Omple els camps i rebràs propostes més clares, ordenades i fàcils d’aplicar.
+            </p>
+          </div>
+
+          <div class="space-y-5">
+            <div>
+              <label for="businessType" class="block text-sm font-medium text-brandDark mb-1">Tipus de negoci</label>
+              <input id="businessType" type="text" placeholder="Ex.: fleca, centre d’estètica, ferreteria"
+                class="brand-focus w-full border border-brandSoft bg-white px-3 py-2.5 text-brandDark placeholder:text-brandText/75 rounded-brand transition" />
+              <p class="mt-1 text-xs text-brandText">Digues quin tipus de negoci tens.</p>
+            </div>
+
+            <div>
+              <label for="mainProduct" class="block text-sm font-medium text-brandDark mb-1">Producte o servei principal</label>
+              <input id="mainProduct" type="text" placeholder="Ex.: pa artesà, tractaments facials, eines bàsiques"
+                class="brand-focus w-full border border-brandSoft bg-white px-3 py-2.5 text-brandDark placeholder:text-brandText/75 rounded-brand transition" />
+              <p class="mt-1 text-xs text-brandText">Explica què vens o què ofereixes sobretot.</p>
+            </div>
+
+            <div>
+              <label for="usualClient" class="block text-sm font-medium text-brandDark mb-1">Clientela habitual</label>
+              <input id="usualClient" type="text" placeholder="Ex.: famílies del barri, dones de 35 a 55 anys, veïnat del poble"
+                class="brand-focus w-full border border-brandSoft bg-white px-3 py-2.5 text-brandDark placeholder:text-brandText/75 rounded-brand transition" />
+              <p class="mt-1 text-xs text-brandText">Descriu quina mena de client et compra o et visita més sovint.</p>
+            </div>
+
+            <div>
+              <label for="commercialGoal" class="block text-sm font-medium text-brandDark mb-1">Què vols aconseguir ara mateix?</label>
+              <select id="commercialGoal"
+                class="brand-focus w-full border border-brandSoft bg-white px-3 py-2.5 text-brandDark rounded-brand transition">
+                <option value="">Selecciona una opció</option>
+                <option>Vendre més</option>
+                <option>Fer que la clientela torni</option>
+                <option>Moure un producte concret</option>
+                <option>Fer entrar més gent</option>
+                <option>Augmentar la compra mitjana</option>
+                <option>Recuperar clients que fa temps que no venen</option>
+              </select>
+              <p class="mt-1 text-xs text-brandText">Tria l’objectiu que tens més present ara mateix.</p>
+            </div>
+
+            <div>
+              <label for="seasonCampaign" class="block text-sm font-medium text-brandDark mb-1">Moment o campanya</label>
+              <select id="seasonCampaign"
+                class="brand-focus w-full border border-brandSoft bg-white px-3 py-2.5 text-brandDark rounded-brand transition">
+                <option value="">Selecciona una opció</option>
+                <option>Nadal</option>
+                <option>Rebaixes</option>
+                <option>Estiu</option>
+                <option>Sant Jordi</option>
+                <option>Tornada a l'escola</option>
+                <option>Primavera</option>
+                <option>Campanya local</option>
+              </select>
+              <p class="mt-1 text-xs text-brandText">Situa la proposta en un moment concret del calendari comercial.</p>
+            </div>
+
+            <div>
+              <label for="mainChannel" class="block text-sm font-medium text-brandDark mb-1">Canal principal de comunicació</label>
+              <select id="mainChannel"
+                class="brand-focus w-full border border-brandSoft bg-white px-3 py-2.5 text-brandDark rounded-brand transition">
+                <option value="">Selecciona una opció</option>
+                <option>WhatsApp</option>
+                <option>Instagram</option>
+                <option>Facebook</option>
+                <option>Aparador</option>
+                <option>Missatge directe</option>
+                <option>A la botiga</option>
+              </select>
+              <p class="mt-1 text-xs text-brandText">Indica quin canal fas servir més per arribar a la clientela.</p>
+            </div>
+
+            <div>
+              <label for="userIdea" class="block text-sm font-medium text-brandDark mb-1">Vols partir d’una idea concreta?</label>
+              <textarea id="userIdea" rows="4"
+                placeholder="Ex.: vull tenir un detall amb la clientela habitual, destacar un producte o fer una acció sense descompte"
+                class="brand-focus w-full border border-brandSoft bg-white px-3 py-2.5 text-brandDark placeholder:text-brandText/75 rounded-brand transition resize-y"></textarea>
+              <p class="mt-1 text-xs text-brandText">
+                Aquest camp és opcional. Si l’omples, prepararem les propostes a partir d’aquesta idea.
+                Si el deixes buit, et mostrarem suggeriments més generals segons les dades del negoci.
+              </p>
+            </div>
+
+            <div class="border border-brandSoft bg-brandSoft/18 rounded-brand p-4">
+              <h3 class="text-sm font-semibold text-brandDark mb-3">Ajusta com vols que surtin les propostes</h3>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label for="tone" class="block text-sm font-medium text-brandDark mb-1">To</label>
+                  <select id="tone" class="brand-focus w-full border border-brandSoft bg-white px-3 py-2.5 text-brandDark rounded-brand transition">
+                    <option>Proper i natural</option>
+                    <option>Clar i directe</option>
+                    <option>Càlid i cuidat</option>
+                    <option>Professional i planer</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="length" class="block text-sm font-medium text-brandDark mb-1">Llargada del missatge</label>
+                  <select id="length" class="brand-focus w-full border border-brandSoft bg-white px-3 py-2.5 text-brandDark rounded-brand transition">
+                    <option>Curta</option>
+                    <option>Mitjana</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="discountRule" class="block text-sm font-medium text-brandDark mb-1">Promocions</label>
+                  <select id="discountRule" class="brand-focus w-full border border-brandSoft bg-white px-3 py-2.5 text-brandDark rounded-brand transition">
+                    <option>Sense descompte si no cal</option>
+                    <option>Es pot fer amb descompte</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="ctaStyle" class="block text-sm font-medium text-brandDark mb-1">Crida a l’acció</label>
+                  <select id="ctaStyle" class="brand-focus w-full border border-brandSoft bg-white px-3 py-2.5 text-brandDark rounded-brand transition">
+                    <option>Clara i directa</option>
+                    <option>Suau i natural</option>
+                  </select>
+                </div>
+              </div>
+
+              <p class="mt-3 text-xs text-brandText">
+                Aquestes opcions serveixen per ajustar millor el to i el tipus de proposta que vols rebre.
+              </p>
+            </div>
+
+            <div class="border border-brandSoft bg-white rounded-brand p-4 shadow-soft">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 class="text-sm font-semibold text-brandDark">Necessites un exemple ràpid?</h3>
+                  <p class="text-xs text-brandText mt-1">Pots carregar un cas ja preparat per veure com funciona l’eina.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" data-sector="fleca" class="sector-btn border border-brandSoft bg-brandSoft/20 hover:bg-brandSoft/35 text-brandDark text-sm px-3 py-2 rounded-brand transition">Fleca</button>
+                  <button type="button" data-sector="estetica" class="sector-btn border border-brandSoft bg-brandSoft/20 hover:bg-brandSoft/35 text-brandDark text-sm px-3 py-2 rounded-brand transition">Estètica</button>
+                  <button type="button" data-sector="ferreteria" class="sector-btn border border-brandSoft bg-brandSoft/20 hover:bg-brandSoft/35 text-brandDark text-sm px-3 py-2 rounded-brand transition">Ferreteria</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="border border-brandSoft bg-white rounded-brand p-4 shadow-soft">
+              <h3 class="text-sm font-semibold text-brandDark mb-2">Glossari de marca</h3>
+              <p class="text-xs text-brandText mb-3">
+                L’eina fa servir aquest tipus d’expressions per mantenir un to més natural, proper i coherent amb el comerç local.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="mono-chip">passa per la botiga</span>
+                <span class="mono-chip">t’ho expliquem en un moment</span>
+                <span class="mono-chip">aquests dies</span>
+                <span class="mono-chip">si et ve de gust</span>
+                <span class="mono-chip">clientela habitual</span>
+                <span class="mono-chip">petit detall</span>
+                <span class="mono-chip">sense compromís</span>
+                <span class="mono-chip">gent del barri</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="errorBox" class="hidden mt-5 border border-brandAccent bg-brandAccent/15 px-4 py-3 text-sm text-brandDark rounded-brand"></div>
+
+          <div class="mt-6 flex flex-col sm:flex-row sm:flex-wrap gap-3">
+            <button id="generateBtn"
+              class="bg-brandAccent text-brandDark font-medium px-4 py-2.5 shadow-soft hover:brightness-95 transition rounded-brand">
+              Veure propostes
+            </button>
+            <button id="regenerateBtn"
+              class="bg-brandSoft text-brandDark px-4 py-2.5 hover:brightness-95 transition rounded-brand border border-brandSoft">
+              Tornar a generar
+            </button>
+            <button id="clearBtn"
+              class="bg-white text-brandText px-4 py-2.5 hover:bg-brandSoft/18 transition rounded-brand border border-brandSoft">
+              Buidar formulari
+            </button>
+            <button id="exampleBtn"
+              class="bg-white text-brandDark px-4 py-2.5 hover:bg-brandSoft/18 transition rounded-brand border border-brandSoft">
+              Carregar exemple general
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="space-y-6">
+        <div id="introCard" class="border border-brandSoft bg-white shadow-brand rounded-brand overflow-hidden">
+          <div class="h-1.5 bg-brandAccent"></div>
+          <div class="p-5 sm:p-6 brand-grid-bg">
+            <h2 class="text-xl font-semibold text-brandDark mb-2">Com llegir els resultats</h2>
+            <p class="text-brandText leading-7">
+              Ara cada proposta surt més ordenada: objectiu, missatge, CTA, quan fer-la servir i una variant alternativa.
+              La idea és que la puguis aprofitar de seguida i ajustar-la si cal.
+            </p>
+          </div>
+        </div>
+
+        <div id="resultsSection" class="hidden space-y-4">
+          <div id="ideaNotice" class="hidden border border-brandAccent bg-brandAccent/10 shadow-soft p-4 rounded-brand">
+            <p class="text-brandDark font-medium">
+              Hem preparat aquestes propostes tenint en compte la idea que has escrit.
+            </p>
+          </div>
+
+          <div id="resultsCards" class="grid grid-cols-1 gap-4"></div>
+
+          <div class="border border-brandSoft bg-brandSoft/28 shadow-brand p-5 rounded-brand">
+            <h3 class="text-lg font-semibold text-brandDark mb-3">Abans de fer-ho servir, pensa-hi un moment</h3>
+            <ul class="space-y-2 text-brandText leading-7">
+              <li>• Això encaixa amb la meva clientela?</li>
+              <li>• Ho puc aplicar sense complicar-me el dia?</li>
+              <li>• Ho diria així, tal com està escrit?</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="mt-8 border border-brandSoft bg-white shadow-brand rounded-brand overflow-hidden">
+      <div class="h-1.5 bg-brandAccent"></div>
+      <div class="p-5 sm:p-6">
+        <div class="flex items-center justify-between gap-4 mb-4">
+          <div>
+            <h2 class="text-xl font-semibold text-brandDark">Historial recent</h2>
+            <p class="text-sm text-brandText">Les últimes consultes queden desades al navegador.</p>
+          </div>
+        </div>
+        <div id="historyContainer" class="space-y-3">
+          <p id="emptyHistory" class="text-brandText">Encara no hi ha cap consulta desada.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="mt-8 pb-4">
+      <div class="border-t border-brandSoft pt-4 text-sm text-brandText flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <p class="text-brandDark font-medium">Matadepera Comerç · Eina de suport per al petit comerç</p>
+        <p>Prototip honest generat amb ajuda d’IA. Les propostes són orientatives.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const STORAGE_KEYS = {
+      form: "copilotComercForm_v2_feedback",
+      results: "copilotComercResults_v2_feedback",
+      history: "copilotComercHistory_v2_feedback"
+    };
+
+    const fields = {
+      businessType: document.getElementById("businessType"),
+      mainProduct: document.getElementById("mainProduct"),
+      usualClient: document.getElementById("usualClient"),
+      commercialGoal: document.getElementById("commercialGoal"),
+      seasonCampaign: document.getElementById("seasonCampaign"),
+      mainChannel: document.getElementById("mainChannel"),
+      userIdea: document.getElementById("userIdea"),
+      tone: document.getElementById("tone"),
+      length: document.getElementById("length"),
+      discountRule: document.getElementById("discountRule"),
+      ctaStyle: document.getElementById("ctaStyle")
+    };
+
+    const sectorExamples = {
+      fleca: {
+        businessType: "Fleca de barri",
+        mainProduct: "Pa artesà i coca casolana",
+        usualClient: "Famílies del barri i gent gran",
+        commercialGoal: "Fer que la clientela torni",
+        seasonCampaign: "Primavera",
+        mainChannel: "WhatsApp",
+        userIdea: "Vull tenir un petit detall amb la clientela habitual que ve dues vegades en una setmana.",
+        tone: "Proper i natural",
+        length: "Curta",
+        discountRule: "Sense descompte si no cal",
+        ctaStyle: "Suau i natural"
+      },
+      estetica: {
+        businessType: "Centre d’estètica",
+        mainProduct: "Tractaments facials i manicures",
+        usualClient: "Dones d’entre 35 i 55 anys del poble",
+        commercialGoal: "Recuperar clients que fa temps que no venen",
+        seasonCampaign: "Estiu",
+        mainChannel: "Instagram",
+        userIdea: "Vull recuperar clientes que fa temps que no em reserven cita amb una proposta cuidada, sense sonar agressiva.",
+        tone: "Càlid i cuidat",
+        length: "Mitjana",
+        discountRule: "Sense descompte si no cal",
+        ctaStyle: "Suau i natural"
+      },
+      ferreteria: {
+        businessType: "Ferreteria",
+        mainProduct: "Eines bàsiques i petit material de reparació",
+        usualClient: "Veïnat del poble i persones que busquen solucions pràctiques",
+        commercialGoal: "Fer entrar més gent",
+        seasonCampaign: "Campanya local",
+        mainChannel: "Facebook",
+        userIdea: "Vull fer una acció senzilla que faci entrar més gent a la botiga sense dependre d’un descompte.",
+        tone: "Clar i directe",
+        length: "Curta",
+        discountRule: "Sense descompte si no cal",
+        ctaStyle: "Clara i directa"
+      }
+    };
+
+    const errorBox = document.getElementById("errorBox");
+    const introCard = document.getElementById("introCard");
+    const resultsSection = document.getElementById("resultsSection");
+    const resultsCards = document.getElementById("resultsCards");
+    const historyContainer = document.getElementById("historyContainer");
+    const emptyHistory = document.getElementById("emptyHistory");
+    const ideaNotice = document.getElementById("ideaNotice");
+
+    const generateBtn = document.getElementById("generateBtn");
+    const regenerateBtn = document.getElementById("regenerateBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const exampleBtn = document.getElementById("exampleBtn");
+
+    const generalExample = {
+      businessType: "Fleca de barri",
+      mainProduct: "Pa artesà i coques casolanes",
+      usualClient: "Famílies del barri i gent gran",
+      commercialGoal: "Fer que la clientela torni",
+      seasonCampaign: "Primavera",
+      mainChannel: "WhatsApp",
+      userIdea: "Vull tenir un petit detall amb la clientela habitual que ve dues vegades en una setmana.",
+      tone: "Proper i natural",
+      length: "Curta",
+      discountRule: "Sense descompte si no cal",
+      ctaStyle: "Suau i natural"
+    };
+
+    function getFormData() {
+      return {
+        businessType: fields.businessType.value.trim(),
+        mainProduct: fields.mainProduct.value.trim(),
+        usualClient: fields.usualClient.value.trim(),
+        commercialGoal: fields.commercialGoal.value,
+        seasonCampaign: fields.seasonCampaign.value,
+        mainChannel: fields.mainChannel.value,
+        userIdea: fields.userIdea.value.trim(),
+        tone: fields.tone.value,
+        length: fields.length.value,
+        discountRule: fields.discountRule.value,
+        ctaStyle: fields.ctaStyle.value
+      };
+    }
+
+    function setFormData(data) {
+      Object.keys(fields).forEach((key) => {
+        fields[key].value = data[key] || "";
+      });
+    }
+
+    function validate(data) {
+      const missing = [];
+      if (!data.businessType) missing.push("Tipus de negoci");
+      if (!data.mainProduct) missing.push("Producte o servei principal");
+      if (!data.usualClient) missing.push("Clientela habitual");
+      if (!data.commercialGoal) missing.push("Objectiu");
+      if (!data.seasonCampaign) missing.push("Moment o campanya");
+      if (!data.mainChannel) missing.push("Canal principal de comunicació");
+
+      if (missing.length) {
+        errorBox.classList.remove("hidden");
+        errorBox.textContent = `Revisa aquests camps abans de continuar: ${missing.join(", ")}.`;
+        return false;
+      }
+
+      errorBox.classList.add("hidden");
+      errorBox.textContent = "";
+      return true;
+    }
+
+    function saveForm(data) {
+      localStorage.setItem(STORAGE_KEYS.form, JSON.stringify(data));
+    }
+
+    function saveResults(data) {
+      localStorage.setItem(STORAGE_KEYS.results, JSON.stringify(data));
+    }
+
+    function getHistory() {
+      return JSON.parse(localStorage.getItem(STORAGE_KEYS.history) || "[]");
+    }
+
+    function saveHistoryEntry(data) {
+      const history = getHistory();
+      const entry = {
+        businessType: data.businessType,
+        commercialGoal: data.commercialGoal,
+        seasonCampaign: data.seasonCampaign,
+        hasIdea: Boolean(data.userIdea),
+        tone: data.tone,
+        timestamp: new Date().toISOString()
+      };
+      history.unshift(entry);
+      localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(history.slice(0, 5)));
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const history = getHistory();
+      historyContainer.innerHTML = "";
+
+      if (!history.length) {
+        historyContainer.appendChild(emptyHistory);
+        return;
+      }
+
+      history.forEach((item, index) => {
+        const block = document.createElement("div");
+        block.className = index === 0
+          ? "border border-brandAccent bg-brandAccent/10 p-4 rounded-brand"
+          : "border border-brandSoft bg-brandLight p-4 rounded-brand";
+
+        block.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-5 gap-3 text-sm">
+            <div>
+              <p class="text-brandText mb-1">Negoci</p>
+              <p class="text-brandDark font-medium">${item.businessType}</p>
+            </div>
+            <div>
+              <p class="text-brandText mb-1">Objectiu</p>
+              <p class="text-brandDark font-medium">${item.commercialGoal}</p>
+            </div>
+            <div>
+              <p class="text-brandText mb-1">Campanya</p>
+              <p class="text-brandDark font-medium">${item.seasonCampaign}</p>
+            </div>
+            <div>
+              <p class="text-brandText mb-1">Idea</p>
+              <p class="text-brandDark font-medium">${item.hasIdea ? "Sí" : "No"}</p>
+            </div>
+            <div>
+              <p class="text-brandText mb-1">To</p>
+              <p class="text-brandDark font-medium">${item.tone}</p>
+            </div>
+          </div>
+        `;
+        historyContainer.appendChild(block);
+      });
+    }
+
+    function formatCTA(data) {
+      if (data.ctaStyle === "Clara i directa") {
+        return "Passa per la botiga aquesta setmana i pregunta’ns per aquesta proposta.";
+      }
+      return "Si et ve de gust, passa per la botiga i t’ho expliquem en un moment.";
+    }
+
+    function whenToSend(data) {
+      const map = {
+        "WhatsApp": "Dijous a la tarda o divendres al matí.",
+        "Instagram": "Entre dijous i dissabte, amb una foto real del producte o del negoci.",
+        "Facebook": "A mig matí o cap al vespre, amb un text planer i una imatge clara.",
+        "Aparador": "Des del primer dia de campanya i en un lloc ben visible.",
+        "Missatge directe": "Quan coneguis bé la persona i el missatge soni realment personal.",
+        "A la botiga": "Quan surti de manera natural mentre atens."
+      };
+      return map[data.mainChannel] || "Quan tingui sentit dins del teu ritme habitual.";
+    }
+
+    function toneAdjust(text, data) {
+      let result = text;
+
+      if (data.length === "Curta" && result.length > 230) {
+        result = result
+          .replace(" Aquesta setmana", "")
+          .replace(" de manera natural", "")
+          .replace(" molt concreta", " concreta");
+      }
+
+      if (data.tone === "Clar i directe") {
+        result = result
+          .replace("Si et ve de gust, ", "")
+          .replace("ens agradarà", "vine");
+      }
+
+      if (data.tone === "Càlid i cuidat") {
+        result = result.replace("Passa per la botiga", "Si et ve de gust, passa per la botiga");
+      }
+
+      return result.trim();
+    }
+
+    function buildMessageBase(data) {
+      const hasIdea = Boolean(data.userIdea);
+      const noDiscount = data.discountRule === "Sense descompte si no cal";
+      let message = "";
+      let variant = "";
+
+      if (hasIdea) {
+        message = `Hola! Aquesta ${data.seasonCampaign.toLowerCase()} volem treballar una proposta concreta al voltant de ${data.mainProduct.toLowerCase()}. ${data.userIdea.charAt(0).toUpperCase() + data.userIdea.slice(1)} ${formatCTA(data)}`;
+        variant = `Bon dia! Aquests dies estem preparant una proposta especial al voltant de ${data.mainProduct.toLowerCase()}. ${formatCTA(data)}`;
+      } else {
+        switch (data.commercialGoal) {
+          case "Fer que la clientela torni":
+            message = `Hola! Aquesta ${data.seasonCampaign.toLowerCase()} volem tenir un petit detall amb la clientela habitual del nostre ${data.businessType.toLowerCase()}. ${formatCTA(data)}`;
+            variant = `Bon dia! Si fa dies que no passes pel nostre ${data.businessType.toLowerCase()}, aquesta setmana tenim una proposta pensada perquè tornis.`;
+            break;
+          case "Moure un producte concret":
+            message = `Hola! Aquesta setmana volem fer destacar ${data.mainProduct.toLowerCase()} al nostre ${data.businessType.toLowerCase()}. ${formatCTA(data)}`;
+            variant = `Bon dia! Aquests dies estem donant protagonisme a ${data.mainProduct.toLowerCase()} i hem preparat una proposta ben fàcil d’aprofitar.`;
+            break;
+          case "Fer entrar més gent":
+            message = `Hola! Aquesta ${data.seasonCampaign.toLowerCase()} volem donar més motius per passar pel nostre ${data.businessType.toLowerCase()}. ${formatCTA(data)}`;
+            variant = `Bon dia! Si et ve de gust descobrir què estem preparant aquesta ${data.seasonCampaign.toLowerCase()}, passa per la botiga i t’ho expliquem.`;
+            break;
+          case "Recuperar clients que fa temps que no venen":
+            message = `Hola! Fa temps que no coincidim i aquests dies hem preparat una proposta que et pot interessar al nostre ${data.businessType.toLowerCase()}. ${formatCTA(data)}`;
+            variant = `Bon dia! Ens agradarà tornar-te a veure per la botiga. Aquesta setmana tenim una proposta pensada per recuperar el contacte amb la clientela de sempre.`;
+            break;
+          case "Augmentar la compra mitjana":
+            message = `Hola! Aquesta setmana hem preparat una proposta per fer més completa la compra al nostre ${data.businessType.toLowerCase()}, sobretot al voltant de ${data.mainProduct.toLowerCase()}. ${formatCTA(data)}`;
+            variant = `Bon dia! Aquests dies estem agrupant propostes al voltant de ${data.mainProduct.toLowerCase()} perquè la compra sigui més completa i pràctica.`;
+            break;
+          default:
+            message = `Hola! Aquesta ${data.seasonCampaign.toLowerCase()} volem donar més visibilitat al nostre ${data.businessType.toLowerCase()} i al que hi pots trobar. ${formatCTA(data)}`;
+            variant = `Bon dia! Aquests dies hem preparat una proposta molt fàcil d’aprofitar al nostre ${data.businessType.toLowerCase()}.`;
+        }
+      }
+
+      if (noDiscount) {
+        message += " Sense haver de recórrer a descomptes, la idea és posar el focus en el valor i en el tracte proper.";
+        variant += " Ho plantegem sense descomptes, prioritzant el valor i el tracte proper.";
+      }
+
+      return {
+        message: toneAdjust(message, data),
+        variant: toneAdjust(variant, data)
+      };
+    }
+
+    function buildSocialBase(data) {
+      const hasIdea = Boolean(data.userIdea);
+
+      let main = "";
+      let variant = "";
+
+      if (hasIdea) {
+        main = `Aquesta ${data.seasonCampaign.toLowerCase()} volem donar forma a una idea concreta al nostre ${data.businessType.toLowerCase()}: ${data.userIdea.toLowerCase()}.`;
+        variant = `Continuem apostant per un comerç proper i útil. Aquests dies treballem una proposta al voltant de ${data.mainProduct.toLowerCase()}.`;
+      } else {
+        main = `Aquesta ${data.seasonCampaign.toLowerCase()}, al nostre ${data.businessType.toLowerCase()} volem fer destacar ${data.mainProduct.toLowerCase()} amb una proposta pensada per a ${data.usualClient.toLowerCase()}.`;
+        variant = `Petits gestos, molta proximitat. Aquesta ${data.seasonCampaign.toLowerCase()} volem donar una mica més de protagonisme a ${data.mainProduct.toLowerCase()}.`;
+      }
+
+      return {
+        message: toneAdjust(main, data),
+        variant: toneAdjust(variant, data)
+      };
+    }
+
+    function buildFidelityAction(data) {
+      const hasIdea = Boolean(data.userIdea);
+      let proposal = "";
+      let variant = "";
+
+      if (hasIdea) {
+        proposal = `Converteix la idea que has escrit en una acció curta i fàcil d’explicar: ${data.userIdea}. Dona-li una durada clara i fes que sigui senzilla de gestionar.`;
+        variant = `Si vols una versió més simple, redueix la idea a un únic gest: un petit detall, una prioritat o una atenció especial per a la clientela habitual.`;
+      } else {
+        proposal = `Durant una setmana, tingues un petit detall amb la clientela que repeteixi compra de ${data.mainProduct.toLowerCase()} o que torni dues vegades en pocs dies.`;
+        variant = `També pots provar una versió encara més senzilla: reservar una petita atenció només per a la clientela habitual, sense anunciar-ho massa.`;
+      }
+
+      return { proposal, variant };
+    }
+
+    function buildPromotion(data) {
+      const hasIdea = Boolean(data.userIdea);
+      const noDiscount = data.discountRule === "Sense descompte si no cal";
+      let proposal = "";
+      let variant = "";
+
+      if (hasIdea) {
+        proposal = `Porta la teva idea a una proposta comercial visible durant aquesta ${data.seasonCampaign.toLowerCase()}, lligant-la a ${data.mainProduct.toLowerCase()} i al canal ${data.mainChannel.toLowerCase()}.`;
+        variant = `Si vols una versió més simple, resumeix la mateixa idea en una frase curta per a l’aparador o per a un missatge.`;
+      } else {
+        proposal = `Fes una proposta concreta al voltant de ${data.mainProduct.toLowerCase()} i mantén-la activa durant pocs dies, perquè sigui fàcil d’entendre i de recordar.`;
+        variant = `Si vols una alternativa, planteja una combinació senzilla o una manera de presentar millor aquest producte a la botiga.`;
+      }
+
+      if (noDiscount) {
+        proposal += " Prioritza una proposta amb valor afegit abans que no pas un descompte directe.";
+      } else {
+        proposal += " Si t’hi encaixa, també pots reforçar-la amb un petit descompte puntual.";
+      }
+
+      return { proposal, variant };
+    }
+
+    function buildCampaign(data) {
+      const hasIdea = Boolean(data.userIdea);
+      let proposal = "";
+      let variant = "";
+
+      if (hasIdea) {
+        proposal = `Fes que la teva idea sigui el fil conductor de la campanya: que es vegi a la botiga, al missatge i a la publicació, sense canviar-li el sentit.`;
+        variant = `Si vols simplificar-la, tria una sola frase clau i repeteix-la als punts principals de contacte amb la clientela.`;
+      } else {
+        proposal = `Lliga ${data.seasonCampaign.toLowerCase()} amb una necessitat real de la teva clientela i construeix una proposta coherent durant una setmana.`;
+        variant = `Si vols una versió més simple, centra’t en un únic missatge clar i repeteix-lo a l’aparador i al canal principal.`;
+      }
+
+      return { proposal, variant };
+    }
+
+    function buildStructuredResult(data, sectionType) {
+      let result;
+
+      if (sectionType === "whatsapp") {
+        const base = buildMessageBase(data);
+        result = {
+          goal: data.commercialGoal,
+          message: base.message,
+          cta: formatCTA(data),
+          when: whenToSend(data),
+          variant: base.variant
+        };
+      } else if (sectionType === "social") {
+        const base = buildSocialBase(data);
+        result = {
+          goal: data.commercialGoal,
+          message: base.message,
+          cta: "Acompanya-ho amb una imatge real del producte o del negoci.",
+          when: "Quan tingui més sentit segons el teu canal i el teu ritme de publicació.",
+          variant: base.variant
+        };
+      } else if (sectionType === "fidelity") {
+        const base = buildFidelityAction(data);
+        result = {
+          goal: "Fer que la clientela torni",
+          message: base.proposal,
+          cta: "Explica-ho de manera molt simple i fes que sigui fàcil de recordar.",
+          when: "Durant una setmana o en un període curt perquè sigui assumible.",
+          variant: base.variant
+        };
+      } else if (sectionType === "promo") {
+        const base = buildPromotion(data);
+        result = {
+          goal: data.commercialGoal,
+          message: base.proposal,
+          cta: "Resumeix la proposta en una frase clara i visible.",
+          when: "Activa-la en un període curt perquè no perdi força.",
+          variant: base.variant
+        };
+      } else {
+        const base = buildCampaign(data);
+        result = {
+          goal: `Aprofitar ${data.seasonCampaign}`,
+          message: base.proposal,
+          cta: "Mantén la mateixa idea a tots els punts de contacte.",
+          when: `Al llarg de ${data.seasonCampaign.toLowerCase()} o durant una setmana concreta.`,
+          variant: base.variant
+        };
+      }
+
+      return result;
+    }
+
+    function buildResults(data) {
+      return {
+        usedIdea: Boolean(data.userIdea),
+        whatsapp: buildStructuredResult(data, "whatsapp"),
+        social: buildStructuredResult(data, "social"),
+        fidelity: buildStructuredResult(data, "fidelity"),
+        promo: buildStructuredResult(data, "promo"),
+        campaign: buildStructuredResult(data, "campaign")
+      };
+    }
+
+    function createStructuredCard({ title, helper, result, highlighted = false, copyable = true }) {
+      const card = document.createElement("article");
+      card.className = highlighted
+        ? "fade-in border border-brandAccent bg-brandAccent/12 shadow-brand p-5 rounded-brand"
+        : "fade-in border border-brandSoft bg-white shadow-soft p-5 rounded-brand";
+
+      if (highlighted) {
+        const accentBar = document.createElement("div");
+        accentBar.className = "h-1 w-16 bg-brandAccent mb-4";
+        card.appendChild(accentBar);
+      }
+
+      const header = document.createElement("div");
+      header.className = "flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4";
+
+      const left = document.createElement("div");
+      const titleEl = document.createElement("h3");
+      titleEl.className = "text-lg font-semibold text-brandDark";
+      titleEl.textContent = title;
+
+      const helperEl = document.createElement("p");
+      helperEl.className = "helper-text mt-1";
+      helperEl.textContent = helper;
+
+      left.appendChild(titleEl);
+      left.appendChild(helperEl);
+      header.appendChild(left);
+
+      if (copyable) {
+        const copyBtn = document.createElement("button");
+        copyBtn.className = highlighted
+          ? "border border-brandAccent bg-white px-3 py-1.5 text-sm text-brandDark hover:bg-brandSoft/18 transition rounded-brand self-start"
+          : "border border-brandSoft bg-white px-3 py-1.5 text-sm text-brandDark hover:bg-brandSoft/18 transition rounded-brand self-start";
+        copyBtn.textContent = "Copiar";
+        const copyText = `Objectiu: ${result.goal}\nMissatge: ${result.message}\nCTA: ${result.cta}\nQuan fer-ho servir: ${result.when}\nVariant B: ${result.variant}`;
+        copyBtn.addEventListener("click", () => copyResult(copyText, copyBtn));
+        header.appendChild(copyBtn);
+      }
+
+      const body = document.createElement("div");
+      body.className = "space-y-4";
+
+      body.innerHTML = `
+        <div>
+          <p class="section-label mb-1">Objectiu</p>
+          <p class="small-result">${result.goal}</p>
+        </div>
+
+        <div>
+          <p class="section-label mb-1">Missatge o proposta</p>
+          <p class="main-result">${result.message}</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="border-t border-brandSoft pt-3">
+            <p class="section-label mb-1">CTA</p>
+            <p class="small-result">${result.cta}</p>
+          </div>
+          <div class="border-t border-brandSoft pt-3">
+            <p class="section-label mb-1">Quan fer-ho servir</p>
+            <p class="small-result">${result.when}</p>
+          </div>
+        </div>
+
+        <div class="border-t border-brandSoft pt-3">
+          <p class="section-label mb-1">Variant B</p>
+          <p class="small-result">${result.variant}</p>
+        </div>
+      `;
+
+      card.appendChild(header);
+      card.appendChild(body);
+      return card;
+    }
+
+    function renderResults(results) {
+      introCard.classList.add("hidden");
+      resultsSection.classList.remove("hidden");
+      resultsCards.innerHTML = "";
+
+      if (results.usedIdea) {
+        ideaNotice.classList.remove("hidden");
+      } else {
+        ideaNotice.classList.add("hidden");
+      }
+
+      const cards = [
+        {
+          title: "Missatge per enviar per WhatsApp",
+          helper: "Et pot servir com a base per escriure a la clientela de manera ràpida i propera.",
+          result: results.whatsapp,
+          copyable: true
+        },
+        {
+          title: "Text base per publicar a xarxes",
+          helper: "És un punt de partida per fer una publicació breu i coherent amb el que vols explicar.",
+          result: results.social,
+          copyable: true
+        },
+        {
+          title: "Què pots fer perquè la clientela torni",
+          helper: "Aquesta és la proposta principal: una acció concreta per fer que et tornin a comprar.",
+          result: results.fidelity,
+          copyable: true,
+          highlighted: true
+        },
+        {
+          title: "Proposta per moure vendes",
+          helper: "Aquí tens una idea comercial simple per donar més sortida a un producte o generar més compres.",
+          result: results.promo,
+          copyable: true
+        },
+        {
+          title: "Com aprofitar aquest moment al teu negoci",
+          helper: "Et marca una direcció breu per lligar la campanya amb una acció real al teu comerç.",
+          result: results.campaign,
+          copyable: true
+        }
+      ];
+
+      cards.forEach(card => resultsCards.appendChild(createStructuredCard(card)));
+
+      const note = document.createElement("article");
+      note.className = "fade-in border border-brandSoft bg-brandSoft/18 shadow-soft p-5 rounded-brand";
+      note.innerHTML = `
+        <h3 class="text-lg font-semibold text-brandDark mb-2">Com fer servir aquestes propostes</h3>
+        <p class="text-brandText leading-7">
+          No cal aplicar-les al peu de la lletra. Agafa-les com una base: canvia el to, ajusta el detall comercial i decideix què encaixa millor amb la teva clientela, el teu marge i la teva manera de vendre.
+        </p>
+      `;
+      resultsCards.appendChild(note);
+    }
+
+    function generate() {
+      const data = getFormData();
+      if (!validate(data)) return;
+
+      saveForm(data);
+      const results = buildResults(data);
+      saveResults(results);
+      saveHistoryEntry(data);
+      renderResults(results);
+    }
+
+    function clearAll() {
+      Object.values(fields).forEach(field => field.value = "");
+      errorBox.classList.add("hidden");
+      errorBox.textContent = "";
+      introCard.classList.remove("hidden");
+      resultsSection.classList.add("hidden");
+      resultsCards.innerHTML = "";
+      ideaNotice.classList.add("hidden");
+      localStorage.removeItem(STORAGE_KEYS.form);
+      localStorage.removeItem(STORAGE_KEYS.results);
+    }
+
+    function loadSavedState() {
+      const savedForm = JSON.parse(localStorage.getItem(STORAGE_KEYS.form) || "null");
+      const savedResults = JSON.parse(localStorage.getItem(STORAGE_KEYS.results) || "null");
+
+      if (savedForm) setFormData(savedForm);
+      if (savedResults) renderResults(savedResults);
+      renderHistory();
+    }
+
+    generateBtn.addEventListener("click", generate);
+    regenerateBtn.addEventListener("click", generate);
+    clearBtn.addEventListener("click", clearAll);
+
+    exampleBtn.addEventListener("click", () => {
+      setFormData(generalExample);
+      saveForm(getFormData());
+      errorBox.classList.add("hidden");
+      errorBox.textContent = "";
+    });
+
+    document.querySelectorAll(".sector-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const sector = btn.dataset.sector;
+        if (sectorExamples[sector]) {
+          setFormData(sectorExamples[sector]);
+          saveForm(getFormData());
+          errorBox.classList.add("hidden");
+          errorBox.textContent = "";
+        }
+      });
+    });
+
+    Object.values(fields).forEach(field => {
+      field.addEventListener("input", () => saveForm(getFormData()));
+      field.addEventListener("change", () => saveForm(getFormData()));
+    });
+
+    loadSavedState();
+  </script>
+</body>
+</html>
